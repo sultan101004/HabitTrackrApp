@@ -58,7 +58,7 @@ export async function POST(request: Request) {
       habit.streak = streak
     } else {
       // Unmark today
-      const newCompletedDates = habit.completedDates.filter(d => d !== today)
+      const newCompletedDates = habit.completedDates.filter((d: string) => d !== today)
       habit.completed = false
       habit.completedDates = newCompletedDates
       habit.streak = Math.max(0, habit.streak - 1)
